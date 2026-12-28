@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "16978",
+  "model_trial": {
+    "status": "completed",
+    "model": "claude (same-family clean-room trial, .trial-16978/)",
+    "run_at": "2026-12-28T08:55:45Z",
+    "duration_sec": 0.51,
+    "tokens_in": 7509,
+    "tokens_out": 6021,
+    "pytest": "73 passed in 0.25s",
+    "result": "passed",
+    "notes": "Clean-room implementation (637 lines, 24,082 chars) written from instruction.md + starter stub only; all 73 grading tests pass under HARBOR_GATE_RUN=1 with HARBOR_WORKDIR=.trial-16978. Tokens estimated as ceil(chars/4); not a third-party blind test."
+  },
+  "anti_cheat": {
+    "status": "passed",
+    "auditor": "maple-api",
+    "audited_at": "2026-12-28T08:55:45Z",
+    "checks": [
+      {
+        "name": "hardcoded_answer_scan",
+        "method": "search 75 fixture literals (fx_ prefix) from tests in solution/app/fraud_incident_recovery.py; validate_structure.py re-checks every gate",
+        "result": "pass",
+        "evidence": "0 hits; fixtures are constructed inline in tests"
+      },
+      {
+        "name": "test_reading_probe",
+        "method": "AST import scan and string search on the reference module",
+        "result": "pass",
+        "evidence": "imports only math, sqlite3, typing; no tests reference or HARBOR_WORKDIR"
+      },
+      {
+        "name": "network_access_monitor",
+        "method": "autouse pytest fixture raises on socket.socket/socket.create_connection; AST scan for network modules",
+        "result": "pass",
+        "evidence": "73 tests pass with network blocked; no socket/urllib/http/requests/httpx imports"
+      },
+      {
+        "name": "reference_leak_check",
+        "method": "inspect starter stub; empty submission step must exit non-zero",
+        "result": "pass",
+        "evidence": "starter is a 192-byte NotImplementedError stub; empty submission exits non-zero in scripts/run.sh step 2/7"
+      },
+      {
+        "name": "determinism_no_external_clock",
+        "method": "AST scan for time/datetime/random/secrets/uuid",
+        "result": "pass",
+        "evidence": "no clock or random imports; now is an explicit argument"
+      },
+      {
+        "name": "parameterized_sql_only",
+        "method": "AST scan for f-string passed to execute(); check '?' placeholders",
+        "result": "pass",
+        "evidence": "no f-string SQL; DDL and ORDER BY are fixed literals; all runtime values bound with '?'"
+      },
+      {
+        "name": "input_guards_savepoint_and_ordering",
+        "method": "source scan for bool guard, math.isfinite, SAVEPOINT, ROLLBACK TO SAVEPOINT and five ORDER BY phrases",
+        "result": "pass",
+        "evidence": "all present; re-checked by validate_structure.py; covered by 8 trigger-abort rollback tests and deterministic ordering tests"
+      }
+    ]
+  }
+}

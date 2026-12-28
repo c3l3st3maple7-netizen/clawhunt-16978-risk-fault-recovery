@@ -1,0 +1,1318 @@
+{
+  "task_id": "16978",
+  "python": "3.12.16",
+  "mutants": 109,
+  "killed": 109,
+  "invalid": [],
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "review_score_wrong",
+      "description": "REVIEW_SCORE 40 -> 41",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_replay_decisions_counts_and_columns"
+      ]
+    },
+    {
+      "label": "block_score_wrong",
+      "description": "BLOCK_SCORE 80 -> 81",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_detect_block_storm_window_inclusive_boundaries",
+        "test_resolve_incident_default_storm_blocks"
+      ]
+    },
+    {
+      "label": "blacklist_ttl_wrong",
+      "description": "BLACKLIST_TTL_SEC 86400.0 -> 86399.0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_detect_blacklist_ttl_boundary",
+        "test_is_blacklisted_ttl_and_validation"
+      ]
+    },
+    {
+      "label": "storm_window_default_wrong",
+      "description": "DEFAULT_STORM_WINDOW_SEC 3600.0 -> 3500.0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_detect_block_storm_window_inclusive_boundaries"
+      ]
+    },
+    {
+      "label": "storm_ratio_default_wrong",
+      "description": "DEFAULT_STORM_RATIO 0.6 -> 0.61",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "storm_min_default_wrong",
+      "description": "DEFAULT_STORM_MIN 5 -> 6",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_block_storm_window_inclusive_boundaries",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_resolve_incident_default_storm_blocks"
+      ]
+    },
+    {
+      "label": "ratio_eps_wrong",
+      "description": "RATIO_EPS 1e-9 -> -0.01 (exact 3/5 boundary rejected)",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "auto_prefix_wrong",
+      "description": "AUTO_DECISION_PREFIX 'auto-' -> 'auto_'",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_backfill_decisions_order_and_idempotency",
+        "test_backfill_decisions_collision_rolls_back",
+        "test_backfill_decisions_uses_current_rules",
+        "test_resolve_incident_state_machine",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "version_key_wrong",
+      "description": "BLACKLIST_VERSION_KEY renamed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_surface",
+        "test_rebuild_blacklist_counts_and_version"
+      ]
+    },
+    {
+      "label": "id_whitespace_accepted",
+      "description": "_require_id accepts blank strings",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_id_validation_blank_and_non_str",
+        "test_register_rule_validation_precedence",
+        "test_decide_duplicate_and_validation_order",
+        "test_is_blacklisted_ttl_and_validation"
+      ]
+    },
+    {
+      "label": "id_nonstr_accepted",
+      "description": "_require_id does not reject non-str values",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_id_validation_blank_and_non_str"
+      ]
+    },
+    {
+      "label": "now_bool_accepted",
+      "description": "_require_finite accepts bool",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_type_guards_bool_rejected",
+        "test_detect_incidents_parameter_validation",
+        "test_replay_ts_validation"
+      ]
+    },
+    {
+      "label": "now_nan_accepted",
+      "description": "_require_finite accepts NaN/Inf",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_nan_inf_rejected",
+        "test_decide_duplicate_and_validation_order",
+        "test_detect_incidents_parameter_validation",
+        "test_rollback_rule_errors_and_precedence",
+        "test_replay_ts_validation",
+        "test_is_blacklisted_ttl_and_validation"
+      ]
+    },
+    {
+      "label": "weight_bool_accepted",
+      "description": "_require_weight accepts bool",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_type_guards_bool_rejected",
+        "test_weight_threshold_amount_type_boundaries"
+      ]
+    },
+    {
+      "label": "weight_zero_allowed",
+      "description": "_require_weight accepts 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_rule_validation_precedence",
+        "test_weight_threshold_amount_type_boundaries",
+        "test_failed_calls_leave_no_writes"
+      ]
+    },
+    {
+      "label": "weight_upper_off",
+      "description": "_require_weight accepts 101",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_rule_validation_precedence",
+        "test_weight_threshold_amount_type_boundaries"
+      ]
+    },
+    {
+      "label": "threshold_bool_accepted",
+      "description": "_require_threshold accepts bool",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_type_guards_bool_rejected",
+        "test_weight_threshold_amount_type_boundaries"
+      ]
+    },
+    {
+      "label": "threshold_negative_allowed",
+      "description": "_require_threshold accepts -1",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_weight_threshold_amount_type_boundaries",
+        "test_failed_calls_leave_no_writes"
+      ]
+    },
+    {
+      "label": "amount_bool_accepted",
+      "description": "_require_amount accepts bool",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_type_guards_bool_rejected",
+        "test_weight_threshold_amount_type_boundaries"
+      ]
+    },
+    {
+      "label": "amount_negative_allowed",
+      "description": "_require_amount accepts -1",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_weight_threshold_amount_type_boundaries",
+        "test_failed_calls_leave_no_writes",
+        "test_decide_duplicate_and_validation_order"
+      ]
+    },
+    {
+      "label": "storm_window_zero_allowed",
+      "description": "storm_window_sec 0 accepted",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_incidents_parameter_validation"
+      ]
+    },
+    {
+      "label": "storm_ratio_range_off",
+      "description": "storm_ratio 1.01 accepted",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_incidents_parameter_validation"
+      ]
+    },
+    {
+      "label": "storm_min_bool_accepted",
+      "description": "storm_min bool accepted",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_type_guards_bool_rejected",
+        "test_detect_incidents_parameter_validation"
+      ]
+    },
+    {
+      "label": "storm_min_zero_allowed",
+      "description": "storm_min 0 accepted",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_incidents_parameter_validation"
+      ]
+    },
+    {
+      "label": "register_first_version_zero",
+      "description": "first rule version starts at 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_preserves_data",
+        "test_row_factory_connection_supported",
+        "test_type_guards_bool_rejected",
+        "test_nan_inf_rejected",
+        "test_id_validation_blank_and_non_str",
+        "test_ids_preserved_verbatim",
+        "test_weight_threshold_amount_type_boundaries",
+        "test_failed_calls_leave_no_writes",
+        "test_register_rule_first_and_update_versions",
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_evaluate_version_is_max_active_version"
+      ]
+    },
+    {
+      "label": "register_version_not_incremented",
+      "description": "re-register reuses the current version",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_ids_preserved_verbatim",
+        "test_register_rule_first_and_update_versions",
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_version_is_max_active_version",
+        "test_backfill_decisions_uses_current_rules",
+        "test_detect_version_drift_semantics",
+        "test_rollback_rule_flow",
+        "test_rollback_rule_errors_and_precedence",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_rollback_then_drift_semantics",
+        "test_replay_decisions_half_open_boundaries"
+      ]
+    },
+    {
+      "label": "register_no_reactivate",
+      "description": "re-register keeps QUARANTINED instead of ACTIVE",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_register_rule_first_and_update_versions",
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_version_is_max_active_version",
+        "test_backfill_decisions_uses_current_rules",
+        "test_detect_version_drift_semantics",
+        "test_rollback_then_drift_semantics",
+        "test_replay_decisions_half_open_boundaries",
+        "test_replay_decisions_idempotent",
+        "test_replay_clears_version_drift",
+        "test_replay_decisions_atomic_on_update_failure",
+        "test_isolated_file_connections"
+      ]
+    },
+    {
+      "label": "register_recorded_at_wrong",
+      "description": "rule_versions.recorded_at written as now + 1",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_rule_first_and_update_versions",
+        "test_rollback_rule_flow"
+      ]
+    },
+    {
+      "label": "register_rollback_removed",
+      "description": "register_rule does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_rule_atomic_on_rule_versions_failure"
+      ]
+    },
+    {
+      "label": "evaluate_threshold_strict",
+      "description": "threshold comparison drops equality",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_weight_threshold_amount_type_boundaries",
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_evaluate_version_is_max_active_version",
+        "test_decide_returns_dict_and_persists",
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_rollback_rule_flow",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_rollback_then_drift_semantics",
+        "test_replay_decisions_counts_and_columns"
+      ]
+    },
+    {
+      "label": "evaluate_review_strict",
+      "description": "REVIEW boundary uses > instead of >=",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_replay_decisions_counts_and_columns"
+      ]
+    },
+    {
+      "label": "evaluate_block_strict",
+      "description": "BLOCK boundary uses > instead of >=",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_detect_block_storm_window_inclusive_boundaries",
+        "test_resolve_incident_default_storm_blocks"
+      ]
+    },
+    {
+      "label": "evaluate_version_always_zero",
+      "description": "rule_version always reported as 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_preserves_data",
+        "test_row_factory_connection_supported",
+        "test_weight_threshold_amount_type_boundaries",
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_threshold_inclusive_and_verdict_bands",
+        "test_evaluate_version_is_max_active_version",
+        "test_decide_returns_dict_and_persists",
+        "test_backfill_decisions_order_and_idempotency",
+        "test_backfill_decisions_uses_current_rules",
+        "test_detect_missing_and_duplicate_decisions",
+        "test_detect_version_drift_semantics",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "evaluate_ignores_status",
+      "description": "evaluate scores QUARANTINED rules too",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_evaluate_version_is_max_active_version",
+        "test_quarantine_rule_flow_and_errors",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_replay_decisions_counts_and_columns"
+      ]
+    },
+    {
+      "label": "evaluate_bool_accepted",
+      "description": "evaluate accepts bool amount",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_type_guards_bool_rejected",
+        "test_weight_threshold_amount_type_boundaries"
+      ]
+    },
+    {
+      "label": "evaluate_negative_raises",
+      "description": "evaluate raises InvalidAmount for negative amounts",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_weight_threshold_amount_type_boundaries"
+      ]
+    },
+    {
+      "label": "ingest_duplicate_unchecked",
+      "description": "ingest_transaction skips duplicate pre-check",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_ingest_transaction_and_duplicates"
+      ]
+    },
+    {
+      "label": "decide_duplicate_unchecked",
+      "description": "decide skips duplicate pre-check",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_decide_duplicate_and_validation_order",
+        "test_isolated_file_connections"
+      ]
+    },
+    {
+      "label": "decide_score_zeroed",
+      "description": "decide stores score 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_preserves_data",
+        "test_decide_returns_dict_and_persists",
+        "test_replay_decisions_counts_and_columns",
+        "test_replay_decisions_idempotent"
+      ]
+    },
+    {
+      "label": "decide_return_key_order",
+      "description": "decide return dict swaps decision_id/score keys",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_decide_returns_dict_and_persists"
+      ]
+    },
+    {
+      "label": "backfill_order_desc",
+      "description": "backfill_decisions orders txn_id DESC",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_backfill_decisions_order_and_idempotency",
+        "test_backfill_decisions_collision_rolls_back",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "backfill_prefix_wrong",
+      "description": "backfill decision id prefix 'auto:'",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_backfill_decisions_order_and_idempotency",
+        "test_backfill_decisions_collision_rolls_back",
+        "test_backfill_decisions_uses_current_rules",
+        "test_resolve_incident_state_machine",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "backfill_collision_unchecked",
+      "description": "backfill skips the decision_id collision pre-check",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_backfill_decisions_collision_rolls_back"
+      ]
+    },
+    {
+      "label": "backfill_decided_at_wrong",
+      "description": "backfill stores decided_at = now + 1",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_backfill_decisions_order_and_idempotency"
+      ]
+    },
+    {
+      "label": "backfill_rollback_removed",
+      "description": "backfill_decisions does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_backfill_decisions_collision_rolls_back"
+      ]
+    },
+    {
+      "label": "rule_drift_includes_quarantined",
+      "description": "RULE_DRIFT also scans QUARANTINED rules",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_rule_drift_only_active",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "rule_drift_detail_wrong",
+      "description": "RULE_DRIFT detail format changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_rule_drift_only_active",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "missing_detail_wrong",
+      "description": "MISSING_DECISION detail format changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_missing_and_duplicate_decisions"
+      ]
+    },
+    {
+      "label": "duplicate_detail_wrong",
+      "description": "DUPLICATE_DECISION detail format changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_missing_and_duplicate_decisions"
+      ]
+    },
+    {
+      "label": "duplicate_having_gt2",
+      "description": "DUPLICATE_DECISION only when COUNT(*) > 2",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_missing_and_duplicate_decisions",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "version_drift_includes_replayed",
+      "description": "VERSION_DRIFT does not exclude replayed decisions",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_version_drift_semantics",
+        "test_replay_clears_version_drift"
+      ]
+    },
+    {
+      "label": "version_drift_le",
+      "description": "VERSION_DRIFT uses <= instead of <",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_decide_returns_dict_and_persists",
+        "test_detect_missing_and_duplicate_decisions",
+        "test_detect_version_drift_semantics",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_rollback_then_drift_semantics",
+        "test_replay_clears_version_drift",
+        "test_resolve_incident_state_machine",
+        "test_resolve_incident_default_storm_blocks",
+        "test_recovery_report_counts",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "version_drift_detail_wrong",
+      "description": "VERSION_DRIFT detail format changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_version_drift_semantics",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_rollback_then_drift_semantics"
+      ]
+    },
+    {
+      "label": "blacklist_mismatch_unreported",
+      "description": "BLACKLIST_STALE ignores listed_at mismatch",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_blacklist_stale_priority_and_missing"
+      ]
+    },
+    {
+      "label": "blacklist_ttl_ge",
+      "description": "BLACKLIST_STALE TTL boundary uses >= instead of >",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_blacklist_ttl_boundary"
+      ]
+    },
+    {
+      "label": "blacklist_orphan_detail_wrong",
+      "description": "BLACKLIST_STALE orphan detail changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_blacklist_stale_priority_and_missing"
+      ]
+    },
+    {
+      "label": "blacklist_missing_detail_wrong",
+      "description": "BLACKLIST_MISSING detail changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_blacklist_stale_priority_and_missing",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "storm_min_strict",
+      "description": "BLOCK_STORM needs total > storm_min",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_block_storm_window_inclusive_boundaries",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_resolve_incident_default_storm_blocks"
+      ]
+    },
+    {
+      "label": "storm_ratio_strict",
+      "description": "BLOCK_STORM ratio boundary is strict (equality rejected)",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "storm_blocks_guard_removed",
+      "description": "BLOCK_STORM triggers with zero BLOCK rows when ratio 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_ratio_and_min_boundary"
+      ]
+    },
+    {
+      "label": "storm_window_upper_strict",
+      "description": "BLOCK_STORM window excludes decided_at == now",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_window_inclusive_boundaries"
+      ]
+    },
+    {
+      "label": "storm_window_offset",
+      "description": "BLOCK_STORM window starts 0.01s earlier",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_window_inclusive_boundaries"
+      ]
+    },
+    {
+      "label": "storm_key_wrong",
+      "description": "BLOCK_STORM key changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "storm_detail_wrong",
+      "description": "BLOCK_STORM detail format changed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_block_storm_ratio_and_min_boundary",
+        "test_detect_block_storm_window_inclusive_boundaries",
+        "test_detect_incidents_sorted_by_kind_key"
+      ]
+    },
+    {
+      "label": "findings_sort_reversed",
+      "description": "detect_incidents sorts (kind, key) descending",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_missing_and_duplicate_decisions",
+        "test_detect_version_drift_semantics",
+        "test_detect_blacklist_stale_priority_and_missing",
+        "test_detect_incidents_sorted_by_kind_key",
+        "test_rebuild_detect_roundtrip"
+      ]
+    },
+    {
+      "label": "quarantine_status_active",
+      "description": "quarantine_rule leaves status ACTIVE",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_rule_reactivates_quarantined_rule",
+        "test_evaluate_version_is_max_active_version",
+        "test_quarantine_rule_flow_and_errors",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_replay_decisions_counts_and_columns",
+        "test_recovery_report_counts",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "quarantine_unknown_unchecked",
+      "description": "quarantine_rule does not raise UnknownRule",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_quarantine_rule_flow_and_errors"
+      ]
+    },
+    {
+      "label": "rollback_unknown_wrong_exception",
+      "description": "rollback_rule raises VersionNotFound for unknown rule",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rollback_rule_errors_and_precedence"
+      ]
+    },
+    {
+      "label": "rollback_version_not_found_wrong_exception",
+      "description": "rollback_rule raises InvalidRollback for missing history",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_rollback_rule_errors_and_precedence"
+      ]
+    },
+    {
+      "label": "rollback_invalid_strict",
+      "description": "rollback_rule allows to_version == current",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_rollback_rule_errors_and_precedence"
+      ]
+    },
+    {
+      "label": "rollback_new_version_wrong",
+      "description": "rollback_rule does not increment the version",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rollback_rule_flow",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_rollback_then_drift_semantics",
+        "test_rollback_rule_atomic_on_rule_versions_failure"
+      ]
+    },
+    {
+      "label": "rollback_history_version_wrong",
+      "description": "rollback_rule records history under to_version",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rollback_rule_flow",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_rollback_then_drift_semantics",
+        "test_rollback_rule_atomic_on_rule_versions_failure"
+      ]
+    },
+    {
+      "label": "rollback_threshold_copied_wrong",
+      "description": "rollback_rule copies threshold + 1",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rollback_rule_flow",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_rollback_then_drift_semantics",
+        "test_rollback_rule_atomic_on_rule_versions_failure"
+      ]
+    },
+    {
+      "label": "rollback_stays_quarantined",
+      "description": "rollback_rule leaves status QUARANTINED",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rollback_rule_flow",
+        "test_rollback_rule_reactivates_quarantined_rule",
+        "test_rollback_then_drift_semantics",
+        "test_rollback_rule_atomic_on_rule_versions_failure"
+      ]
+    },
+    {
+      "label": "rollback_rollback_removed",
+      "description": "rollback_rule does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rollback_rule_atomic_on_rule_versions_failure"
+      ]
+    },
+    {
+      "label": "replay_range_inclusive_upper",
+      "description": "replay range includes decided_at == to_ts",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_replay_decisions_half_open_boundaries"
+      ]
+    },
+    {
+      "label": "replay_changed_inverted",
+      "description": "changed counts unchanged decisions",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_replay_decisions_half_open_boundaries",
+        "test_replay_decisions_counts_and_columns",
+        "test_replay_decisions_idempotent",
+        "test_replay_clears_version_drift",
+        "test_replay_decisions_atomic_on_update_failure"
+      ]
+    },
+    {
+      "label": "replay_to_allow_counts_block",
+      "description": "to_allow counter increments to_block",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_replay_decisions_counts_and_columns"
+      ]
+    },
+    {
+      "label": "replay_score_not_written",
+      "description": "replayed_score keeps the original score",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_detect_version_drift_semantics",
+        "test_replay_decisions_half_open_boundaries",
+        "test_replay_decisions_counts_and_columns",
+        "test_replay_decisions_idempotent",
+        "test_replay_clears_version_drift",
+        "test_replay_decisions_atomic_on_update_failure"
+      ]
+    },
+    {
+      "label": "replay_overwrites_verdict",
+      "description": "replay overwrites verdict instead of replayed_verdict",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_version_drift_semantics",
+        "test_replay_decisions_half_open_boundaries",
+        "test_replay_decisions_counts_and_columns",
+        "test_replay_decisions_idempotent",
+        "test_replay_clears_version_drift",
+        "test_replay_decisions_atomic_on_update_failure"
+      ]
+    },
+    {
+      "label": "replay_total_wrong",
+      "description": "total reports changed instead of len(rows)",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_replay_decisions_counts_and_columns",
+        "test_replay_clears_version_drift"
+      ]
+    },
+    {
+      "label": "replay_from_ts_unvalidated",
+      "description": "replay_decisions does not validate from_ts",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_nan_inf_rejected",
+        "test_replay_ts_validation"
+      ]
+    },
+    {
+      "label": "replay_rollback_removed",
+      "description": "replay_decisions does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_replay_decisions_atomic_on_update_failure"
+      ]
+    },
+    {
+      "label": "rebuild_refresh_ignores_mismatch",
+      "description": "refreshed ignores listed_at mismatch",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_counts_and_version",
+        "test_rebuild_blacklist_idempotent_and_empty"
+      ]
+    },
+    {
+      "label": "rebuild_refresh_ignores_ttl",
+      "description": "refreshed ignores TTL expiry",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_counts_and_version",
+        "test_rebuild_blacklist_idempotent_and_empty"
+      ]
+    },
+    {
+      "label": "rebuild_added_wrong",
+      "description": "added selects entries already cached",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_row_factory_connection_supported",
+        "test_rebuild_blacklist_counts_and_version",
+        "test_rebuild_blacklist_idempotent_and_empty",
+        "test_rebuild_detect_roundtrip",
+        "test_recovery_report_counts",
+        "test_rebuild_blacklist_atomic_on_meta_failure",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "rebuild_removed_empty",
+      "description": "removed is always empty",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_counts_and_version",
+        "test_rebuild_blacklist_idempotent_and_empty",
+        "test_rebuild_detect_roundtrip",
+        "test_rebuild_blacklist_atomic_on_meta_failure",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "rebuild_version_not_bumped",
+      "description": "version never increments",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_counts_and_version",
+        "test_rebuild_blacklist_idempotent_and_empty",
+        "test_recovery_report_counts",
+        "test_rebuild_blacklist_atomic_on_meta_failure",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "rebuild_version_always_bumped",
+      "description": "version increments even without changes",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_counts_and_version",
+        "test_rebuild_blacklist_idempotent_and_empty"
+      ]
+    },
+    {
+      "label": "rebuild_meta_upsert_ignored",
+      "description": "meta row is never updated after first insert",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_idempotent_and_empty"
+      ]
+    },
+    {
+      "label": "rebuild_rollback_removed",
+      "description": "rebuild_blacklist does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_atomic_on_meta_failure"
+      ]
+    },
+    {
+      "label": "is_blacklisted_ttl_strict",
+      "description": "is_blacklisted TTL uses < instead of <=",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_detect_blacklist_ttl_boundary",
+        "test_is_blacklisted_ttl_and_validation"
+      ]
+    },
+    {
+      "label": "is_blacklisted_missing_true",
+      "description": "is_blacklisted returns True for missing accounts",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_rebuild_blacklist_counts_and_version",
+        "test_is_blacklisted_ttl_and_validation"
+      ]
+    },
+    {
+      "label": "incident_duplicate_unchecked",
+      "description": "create_incident skips duplicate pre-check",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_create_incident_and_duplicate"
+      ]
+    },
+    {
+      "label": "incident_open_detail_wrong",
+      "description": "create_incident writes detail 'x' for OPENED",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_incident_and_duplicate",
+        "test_resolve_incident_state_machine"
+      ]
+    },
+    {
+      "label": "incident_rollback_removed",
+      "description": "create_incident does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_incident_atomic_on_action_failure"
+      ]
+    },
+    {
+      "label": "resolve_state_check_removed",
+      "description": "resolve_incident skips the OPEN state check",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_resolve_incident_state_machine"
+      ]
+    },
+    {
+      "label": "resolve_findings_check_removed",
+      "description": "resolve_incident skips the UnresolvedFindings check",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_failed_calls_leave_no_writes",
+        "test_resolve_incident_state_machine",
+        "test_resolve_incident_default_storm_blocks",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "resolve_resolved_at_wrong",
+      "description": "resolve_incident stores resolved_at = now + 1",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_resolve_incident_state_machine",
+        "test_resolve_incident_default_storm_blocks",
+        "test_resolve_incident_atomic_on_action_failure"
+      ]
+    },
+    {
+      "label": "resolve_action_wrong",
+      "description": "resolve_incident logs OPENED instead of RESOLVED",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_resolve_incident_state_machine",
+        "test_resolve_incident_atomic_on_action_failure",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "resolve_rollback_removed",
+      "description": "resolve_incident does not ROLLBACK TO SAVEPOINT on failure",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_resolve_incident_atomic_on_action_failure"
+      ]
+    },
+    {
+      "label": "report_findings_zero",
+      "description": "recovery_report reports findings = 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_recovery_report_counts"
+      ]
+    },
+    {
+      "label": "report_version_zero",
+      "description": "recovery_report reports blacklist_version = 0",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_recovery_report_counts",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "report_active_counts_all",
+      "description": "rules_active counts quarantined rules too",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_recovery_report_counts",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "report_open_incidents_all",
+      "description": "open_incidents counts resolved incidents too",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_recovery_report_counts",
+        "test_end_to_end_recovery_clears_all_findings"
+      ]
+    },
+    {
+      "label": "schema_verdict_check_dropped",
+      "description": "decisions.verdict CHECK constraint removed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_schema_check_constraints_reject_bad_raw_rows"
+      ]
+    },
+    {
+      "label": "schema_replayed_score_check_dropped",
+      "description": "decisions.replayed_score CHECK constraint removed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_schema_check_constraints_reject_bad_raw_rows"
+      ]
+    },
+    {
+      "label": "schema_index_missing",
+      "description": "idx_decisions_txn index not created",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_creates_tables_columns_indexes"
+      ]
+    },
+    {
+      "label": "schema_weight_check_dropped",
+      "description": "rules.weight CHECK constraint removed",
+      "module": "app/fraud_incident_recovery.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_schema_check_constraints_reject_bad_raw_rows"
+      ]
+    }
+  ]
+}

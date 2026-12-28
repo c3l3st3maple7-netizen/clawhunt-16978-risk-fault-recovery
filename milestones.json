@@ -1,0 +1,106 @@
+{
+  "task_id": "16978",
+  "title": "反欺诈决策服务故障诊断与恢复：规则版本漂移检出、隔离回滚、决策重放、黑名单重建与事故闭环",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与表结构骨架",
+      "depends_on": [],
+      "checkpoint": "check_env.py 退出 0（Python ≥ 3.12、SQLite ≥ 3.35、关键文件与判分工具齐全）；task.yaml / instruction.md / milestones.json / validate_structure.py 通过；9 表 DDL + 3 索引与 CHECK 约束、9 常量 / 11 异常 / 15 函数齐全",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "规则登记、评分、交易与决策落库、补记",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "weight 1..100 与 bool/NaN 守卫、threshold 等号、score 39/40/79/80 等号、最大 ACTIVE 版本号、Duplicate 与异常优先级、backfill 升序与撞键回滚、SAVEPOINT 原子性",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'register_rule or evaluate or ingest or decide or backfill' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "七类事故发现、detail 格式、排序与边界",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "RULE_DRIFT / MISSING_DECISION / DUPLICATE_DECISION / VERSION_DRIFT（已重放排除）/ BLACKLIST_STALE 三态优先级 / BLACKLIST_MISSING / BLOCK_STORM 占比与窗口等号边界、(kind,key) 升序、detail 逐字格式、风暴参数校验",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'detect or drift or storm' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "规则隔离与回滚",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "UnknownRule、VersionNotFound、InvalidRollback、to_version 类型、回滚生成 current+1 新版本且复制历史 name/weight/threshold、旧版本保留、QUARANTINED 不参与评分且回滚可重新激活、触发器故障下原子回滚",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'quarantine or rollback' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "决策重放、黑名单重建与事故闭环",
+      "depends_on": [
+        "M4"
+      ],
+      "checkpoint": "重放半开区间 [from_ts,to_ts) 与幂等、replayed_verdict/replayed_score/replayed_at 写入、changed/to_allow/to_review/to_block、VERSION_DRIFT 消除、黑名单 added/refreshed/removed/version 单调、is_blacklisted TTL 等号、UnresolvedFindings/IncidentStateError、recovery_report 8 键、多步 SAVEPOINT 回滚",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'replay or blacklist or incident or report or end_to_end' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交必失败、参考解全量通过、≥ 15 个语义变异体 100% 被杀（kill_rate 1.0）、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6/6 exit 0、sh scripts/run.sh 输出 ALL GATES PASSED",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。scripts/run_milestones.py 按拓扑序确定性回放各里程碑 check 命令并写出 8 字段 + check/exit_code/duration_ms/mode。"
+  }
+}
